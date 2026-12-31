@@ -1738,9 +1738,9 @@ function row(d,it,tp){
   // displayUnits = 1 base + extras. Pressing + immediately updates the shown macros.
   const units = 1 + eq;
   const shownK = Math.round(it.kcal * units * mult);
-  const shownP = Math.round(it.prot * units * mult);
-  const shownC = Math.round((it.carb||0) * units * mult);
-  const shownF = Math.round((it.fat||0) * units * mult);
+  const shownP = Math.round(it.prot * units * mult * 10) / 10;
+  const shownC = Math.round((it.carb||0) * units * mult * 10) / 10;
+  const shownF = Math.round((it.fat||0) * units * mult * 10) / 10;
   // Colour: green when checked, amber when qty added but not yet checked, normal otherwise
   const macCol = dn ? 'var(--green)' : eq > 0 ? 'var(--amber)' : '';
   const unitsLabel = units > 1 ? ` <span style="font-size:9px;opacity:.85">×${units}</span>` : '';

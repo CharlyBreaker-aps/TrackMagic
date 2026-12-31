@@ -1,4 +1,4 @@
-const CACHE = 'charly-tracker-v64';
+const CACHE = 'charly-tracker-v65';
 const FILES = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
