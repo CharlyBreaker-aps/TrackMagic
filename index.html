@@ -3083,6 +3083,12 @@ function updateSR(){
   // Also search custom foods
   const ql=q.toLowerCase().trim();
   const customMatches=(APP.customFoods||[]).filter(f=>f.n.toLowerCase().includes(ql));
+  // Hide database entries that the user has saved/edited in "Mis alimentos"
+  if(customMatches.length){
+    const _cn=new Set((APP.customFoods||[]).map(f=>f.n));
+    const _f=list.filter(f=>!_cn.has(f.n));
+    list.length=0; list.push(..._f);
+  }
 
   if(!list.length && !customMatches.length){
     el.innerHTML=`<div class="nores">${t('no_results')}</div>
@@ -3230,6 +3236,11 @@ function addFDBItemEdited(name) {
   const p = macroNum(document.getElementById('ef2-prot')?.value||0);
   const c = macroNum(document.getElementById('ef2-carb')?.value||0);
   const f = macroNum(document.getElementById('ef2-fat')?.value||0);
+  // Persist the edited values in "Mis alimentos" so future searches show them
+  if (!APP.customFoods) APP.customFoods = [];
+  const ex = APP.customFoods.find(x => x.n === name);
+  if (ex) { ex.k = k; ex.p = p; ex.c = c; ex.f = f; }
+  else APP.customFoods.push({ id: 'cf_' + Date.now(), n: name, k, p, c, f, custom: true, cat: 'Custom' });
   addFood(name, k, p, c, f);
 }
 
